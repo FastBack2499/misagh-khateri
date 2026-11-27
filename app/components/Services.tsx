@@ -1,5 +1,4 @@
 import React from 'react'
-import Element from '../lib/Element'
 import FinancialMarketAnalys from './icon/FinancialMarketAnalys'
 import Instruction from './icon/Instruction'
 import FinancialForecast from './icon/FinancialForecast'
@@ -75,45 +74,45 @@ function Services() {
   ]
 
   return (
-    <Element name='services' className='flex flex-col items-center bg-primary justify-center w-full'>
+    <section id='services' tabIndex={-1} aria-labelledby='services-heading' className='flex flex-col items-center bg-primary justify-center w-full'>
       
-      <div className='max-w-screen-lg mx-auto py-4 px-6 md:px-0 lg:px-6 w-full h-full'>
+      <div className='max-w-5xl mx-auto py-4 px-6 md:px-0 lg:px-6 w-full h-full'>
 
-        <div className='flex flex-col items-center justify-center pt-20 cursor-default'>
-          <p className='text-white text-2xl font-bold py-4'>
+        <div data-reveal className='flex flex-col items-center justify-center pt-20 text-center'>
+          <h2 id='services-heading' className='text-white text-2xl font-bold py-4'>
             Services
-          </p>
-          <p className='font-semibold text-gray-500 pb-6'>
+          </h2>
+          <p className='font-semibold text-gray-400 pb-6'>
             List of Services I can supply
           </p>
         </div>
 
-        <div className='w-full grid grid-cols-2 md:grid-cols-3 gap-4 text-center py-6 md:px-6'>
+        <div className='w-full grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 gap-4 text-center py-6 md:px-6'>
 
           {services.map(({id, icon, title, description }) => (
-            <div key={id} className='flex flex-col items-center justify-normal  hover:scale-105 transition duration-300 bg-neutral-700/50 rounded-lg pb-3 pt-5 text-white cursor-default'>
+            <article data-reveal key={id} className='flex min-w-0 flex-col items-center rounded-lg bg-neutral-700/50 px-3 pt-5 pb-3 text-white sm:px-5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105'>
 
               <div className='flex flex-col items-center justify-center'>
-                <div className='mt-1'>
+                <div className='mt-1' aria-hidden='true'>
                   {icon}
                 </div>
-                <p className='mt-2 text-white font-bold text-base md:text-xl'>
+                <h3 className='mt-2 text-white font-bold text-base md:text-xl'>
                   {title}
-                </p>  
+                </h3>
               </div>
 
-              <p className='mt-3 mb-1.5 px-5 font-semibold text-[#818181]'>
+              <p className='mt-3 mb-1.5 font-semibold text-gray-400'>
                 {description}
               </p>
 
-            </div>
+            </article>
           ))}
 
         </div>
 
       </div>
 
-    </Element>
+    </section>
   )
 }
 

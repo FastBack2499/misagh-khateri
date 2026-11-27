@@ -1,11 +1,105 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import "tailwindcss" source(none);
+@source "./";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-primary: #1e1e1e;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+}
+
+@theme inline {
+  --font-signature: var(--font-great-vibes), "Times New Roman", serif;
+}
 
 @layer base {
   html {
-    font-family: 'Lato', sans-serif;
+    background: var(--color-primary);
+    font-family: var(--font-lato), sans-serif;
+    scroll-padding-top: 5rem;
   }
+
+  :focus-visible {
+    outline: 2px solid #d1d5db;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .portrait {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-end-start-radius: 50% 37.5%;
+    border-end-end-radius: 50% 37.5%;
+  }
+
+  .portrait-background {
+    position: absolute;
+    inset: auto 0 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #323232;
+  }
+
+  .portrait img {
+    position: absolute;
+    inset: auto auto 0 17.6%;
+    width: 64.7%;
+    height: auto;
+    filter: grayscale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.mobile-navigation {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(1rem);
+  transition:
+    visibility 0s linear 220ms,
+    transform 220ms ease-out,
+    opacity 220ms ease-out;
+}
+
+.mobile-navigation.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: section-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes section-enter {
+  from {
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.skill-ring {
+  background: conic-gradient(#374151 calc(100% - var(--skill-percent)), #d1d5db 0);
 }

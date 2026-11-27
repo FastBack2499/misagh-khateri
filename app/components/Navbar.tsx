@@ -1,119 +1,76 @@
-'use client'
+"use client";
 
-import { Cross, TextAlignJustified } from "akar-icons"
-import { useState } from "react"
-import { Link } from 'react-scroll'
+import { useRef, useState } from "react";
 
-import 'animate.css';
+const links = ["home", "services", "about", "portfolio", "contact"];
+const menuBarClass = "block h-0.5 w-6 rounded-full bg-current transition-[translate,rotate,opacity] duration-200";
 
-function Navbar() {
-
-  const [nav,setNav] = useState(false)
-  const [isClosing, setIsClosing] = useState(false)
-
-  const links = [
-        {
-            id: 1,
-            link: 'home',
-        },
-        {
-            id: 2,
-            link: 'services',
-        },
-        {
-            id: 3,
-            link: 'about',
-        },
-        {
-            id: 4,
-            link: 'portfolio',
-        },
-        {
-            id: 5,
-            link: 'contact',
-        },
-    ]
-
-    const navToggle = () => {
-      if (nav) {
-        setIsClosing(true)
-
-        setTimeout(() => {
-
-          setNav(false)
-          setIsClosing(false)
-
-        }, 750)
-      } else {
-        setNav(true)
-      }
-    }
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="flex fixed w-full h-20 z-10">
-
-      <div className="flex absolute justify-between items-center w-full px-6 md:px-14 text-white h-20 bg-primary/70 backdrop-blur-lg z-10">
-
-        <div className="flex">
-          <h1 className="text-xl pt-2 font-signature cursor-default">
+    <header className="fixed inset-x-0 top-0 z-20">
+      <nav
+        aria-label="Main navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            setOpen(false);
+            toggle.current?.focus();
+          }
+        }}
+      >
+        <div className="relative z-10 flex h-20 w-full items-center justify-between bg-primary/70 px-6 text-white backdrop-blur-lg md:px-14">
+          <a href="#home" onClick={() => setOpen(false)} className="pt-2 font-signature text-xl">
             Misagh Khateri
-          </h1>
-        </div>
+          </a>
 
-        <ul className="hidden md:flex">
-          {links.map(({ id, link }) => (
-
-            <li key={id}>
-              <Link to={link} href={`#${link}`} className='px-3.5 cursor-pointer capitalize font-medium text-gray-500 hover:scale-105 hover:text-gray-300 transition-all duration-300' smooth duration={500} spy={true}>
-                {link}
-              </Link>
-            </li>
-
-          ))}
-        </ul>
-
-        <div onClick={navToggle} className='cursor-pointer z-20 text-gray-500 hover:scale-105 hover:text-gray-400 duration-300 transition-all md:hidden'>
-          {nav ? <Cross size={30}/> : <TextAlignJustified size={30}/>}
-        </div>
-
-      </div>
-
-      
-
-      {nav && (
-
-        <ul className={`animate__animated ${ isClosing ? 'animate__fadeOutRight' : 'animate__fadeInRight'} flex flex-col  justify-center items-center absolute top-0 right-0 w-[180px] h-screen bg-black/40 backdrop-blur-lg`}>
-
-          {links.map(({id, link}) => (
-
-            <div key={id} className={`animate__animated animate__fadeIn animate__delay-1s flex  w-[150px] border-b items-center justify-center ${id === 5 && 'border-none'}`}>
-
-              <li  className={`px-4 cursor-pointer capitalize py-6 text-4xl hover:scale-105  hover:text-gray-400 duration-300 transition-all text-gray-500`}>
-                <Link onClick={navToggle} to={link} smooth duration={500}>
+          <ul className="hidden md:flex">
+            {links.map((link) => (
+              <li key={link}>
+                <a href={`#${link}`} className="px-3.5 py-2 font-medium text-gray-400 capitalize transition-colors duration-300 hover:text-gray-300">
                   {link}
-                </Link>
+                </a>
               </li>
+            ))}
+          </ul>
 
-            </div>
+          <button
+            type="button"
+            ref={toggle}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            onClick={() => setOpen(!open)}
+            className="group flex size-11 items-center justify-center rounded text-gray-400 transition-colors hover:text-white md:hidden"
+          >
+            <span aria-hidden="true" className="flex flex-col gap-1.5">
+              <span className={`${menuBarClass} group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45`} />
+              <span className={`${menuBarClass} group-aria-expanded:opacity-0`} />
+              <span className={`${menuBarClass} group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45`} />
+            </span>
+          </button>
+        </div>
 
+        <ul
+          id="mobile-navigation"
+          inert={!open}
+          data-lenis-prevent
+          className={`mobile-navigation absolute top-20 right-0 flex h-[calc(100dvh-5rem)] w-45 max-w-full flex-col items-center justify-center-safe overflow-y-auto bg-black/70 px-4 py-2 backdrop-blur-lg md:hidden ${open ? "is-open" : ""}`}
+        >
+          {links.map((link) => (
+            <li key={link} className="w-full border-b border-neutral-700 text-center last:border-0">
+              <a
+                href={`#${link}`}
+                onClick={() => setOpen(false)}
+                className="block py-4 text-3xl text-gray-400 capitalize transition-colors hover:text-white"
+              >
+                {link}
+              </a>
+            </li>
           ))}
-
         </ul>
-
-      )}
-
-      {/* <div className="flex md:hidden">
-        <h1 className="text-xl pt-2 ml-2 font-signature">
-          Misagh Khateri
-        </h1>
-      </div> */}
-
-      {/* <Button>
-        Hire Me
-      </Button> */}
-
-    </div>
-  )
+      </nav>
+    </header>
+  );
 }
-
-export default Navbar

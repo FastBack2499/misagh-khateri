@@ -1,72 +1,38 @@
-import { Envelope, LinkedinBoxFill, Location, Phone } from 'akar-icons'
-import React from 'react'
-import TradingView from './icon/TradingView'
+import { Envelope, Location, Phone } from "akar-icons";
+import SocialLinks from "./SocialLinks";
 
-function Footer() {
+const linkClass = "inline-flex min-h-9 max-w-full items-center gap-x-2 break-all text-[#959595] transition-colors duration-300 hover:text-[#ccc]";
+
+export default function Footer() {
   return (
-    <div className='flex flex-col items-center justify-center bg-[#242424]'>
+    <footer className="flex flex-col items-center bg-[#242424] px-4">
+      <p data-reveal className="py-8 font-signature text-2xl text-white md:text-3xl">
+        <a href="#home">Misagh Khateri</a>
+      </p>
 
-      <div className="flex py-8">
-        <h1 className="text-2xl md:text-3xl text-white pt-2 font-signature cursor-default">
-          Misagh Khateri
-        </h1>
-      </div>
+      <SocialLinks />
 
-      <div className="flex justify-center items-center gap-x-3 w-full h-10">
-
-        <a href="http://www.linkedin.com/in/misagh-khateri" target='_blank' rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full text-gray-500 border-2 border-gray-500 hover:scale-105 hover:border-gray-300 hover:text-gray-300 transition-all duration-300">
-          <LinkedinBoxFill size={20} />
+      <div className="flex w-full flex-col flex-wrap items-center justify-center gap-5 pt-10 pb-7 sm:flex-row sm:gap-y-2">
+        <a href="mailto:Misaghkhateri@gmail.com" className={linkClass}>
+          <Envelope strokeWidth={2} size={20} className="shrink-0" aria-hidden="true" />
+          <span className="font-semibold">Misaghkhateri@gmail.com</span>
         </a>
-
-        <a href="https://www.tradingview.com/u/misagh17/" target='_blank' rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full text-gray-500 border-2 border-gray-500 hover:scale-105 hover:border-gray-300 hover:text-gray-300 transition-all duration-300">
-          <TradingView />
+        <a href="tel:+16289467479" className={linkClass}>
+          <Phone size={20} className="shrink-0" aria-hidden="true" />
+          <span className="font-semibold">+1 628-946-7479</span>
         </a>
-
+        <a href="https://maps.app.goo.gl/SFfS2v7e2HvpHVTaA" target="_blank" rel="noreferrer" className={linkClass}>
+          <Location size={20} className="shrink-0" aria-hidden="true" />
+          <span className="font-semibold">San Francisco, CA</span>
+        </a>
       </div>
 
-      <div className='flex flex-col sm:flex-row justify-center items-center gap-y-5 sm:gap-x-5 w-full pt-10 pb-7'>
-
-        <div className='flex justify-center items-center gap-x-2 text-[#959595] hover:text-[#cccccc] hover:scale-105 transition-all duration-300'>
-
-          <Envelope strokeWidth={2} size={20} />
-          <a href='mailto:Misaghkhateri@gmail.com' target='_blank' rel="noreferrer" className='font-semibold'>
-            Misaghkhateri@gmail.com
-          </a>
-
-        </div>
-
-        <div className='flex justify-center items-center gap-x-2 text-[#959595] hover:text-[#cccccc] hover:scale-105 transition-all duration-300'>
-
-          <Phone size={20} />
-          <a href='tel:628-946-7479' className='font-semibold'>
-            +1 628-946-7479
-          </a>
-
-        </div>
-
-        <div className='flex justify-center items-center gap-x-2 text-[#959595] hover:text-[#cccccc] hover:scale-105 transition-all duration-300'>
-
-          <Location size={20} />
-          <a href='https://maps.app.goo.gl/SFfS2v7e2HvpHVTaA' target='_blank' rel="noreferrer" className='font-semibold'>
-            San Francisco, CA
-          </a>
-
-        </div>
-
-      </div>
-      
-      <div className='flex justify-center text-sm items-center gap-x-1.5 text-[#757575] border-t-2 border-[#5b5b5b] py-3.5 w-full max-w-[300px] md:max-w-[500px] '>
-
-        <p className=''>
-          Designed and Developed by
-        </p>
-        <a href='https://github.com/FastBack2499' target='_blank' rel="noreferrer" className='font-bold hover:text-[#aaaaaa] hover:scale-105 transition-all duration-300'>
+      <p className="w-full max-w-75 border-t-2 border-[#5b5b5b] py-3.5 text-center text-sm text-[#959595] md:max-w-125">
+        Designed and Developed by{" "}
+        <a href="https://github.com/FastBack2499" target="_blank" rel="noreferrer" className="font-bold transition-colors duration-300 hover:text-[#ccc]">
           Roham Esmaeili
         </a>
-      </div>
-
-    </div>
-  )
+      </p>
+    </footer>
+  );
 }
-
-export default Footer

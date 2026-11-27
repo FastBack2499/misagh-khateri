@@ -1,86 +1,65 @@
-'use client'
+"use client";
 
-import { useState } from "react"
-import toast from "react-hot-toast"
-import { Element } from "react-scroll";
-
+import { useState, type FormEventHandler } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import Button from "./Button";
 
+const formEndpoint = "https://api.web3forms.com/submit";
+const fieldClass =
+  "w-full rounded-md bg-white/5 px-4 py-3 text-white transition-colors duration-300 placeholder:text-gray-400 hover:bg-white/10 focus:bg-white/10 disabled:opacity-50";
 
-function Contact() {
+export default function Contact() {
+  const [loading, setLoading] = useState(false);
 
-  const [loading, setLoading] = useState(false)
+  const onSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
+    event.preventDefault();
+    if (loading) return;
 
-  const onSubmit: React.FormEventHandler<HTMLFormElement> = async (event) => {
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setLoading(true);
 
-    event.preventDefault()
+    try {
+      const response = await fetch(formEndpoint, { method: "POST", body: formData });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error("Contact submission failed");
 
-    setLoading(true)
-    const formData = new FormData(event.currentTarget)
-
-    formData.append("access_key", "16b92ae9-a1d8-45f2-ad6f-7d698e8fee6f")
-
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    })
-
-    const data = await response.json()
-    // console.log(data)
-
-    if (data.success) {
-      setLoading(false)
-      event.currentTarget.reset()
-      return toast.success("Your Message has been send successfully.")
-    } else {
-      setLoading(false)
-      console.log('Error', data)
-      return toast.error("There's something goes wrong, try to send your message again!!")
+      form.reset();
+      toast.success("Your Message has been send successfully.");
+    } catch {
+      toast.error("There's something goes wrong, try to send your message again!!");
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   return (
-    <Element name="contact" className="flex flex-col items-center justify-center bg-primary w-full pt-16 pb-[85px] md:pb-16">
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="flex w-full flex-col items-center bg-primary pt-16 pb-21 md:pb-16">
+      <div data-reveal className="px-7 text-center">
+        <h2 id="contact-heading" className="py-4 text-2xl font-bold text-white">Contact me</h2>
+        <p className="pb-6 font-semibold text-gray-400">Cultivating Connections: Reach Out and Contact with Me</p>
+      </div>
 
-        <div className='flex flex-col items-center justify-center text-center px-7 md:px-0 cursor-default'>
+      <div data-reveal className="w-full max-w-3xl px-6 py-5 md:w-1/2 lg:px-0">
+        <form action={formEndpoint} method="post" onSubmit={onSubmit} aria-busy={loading} className="flex w-full flex-col items-center gap-6">
+          <input type="hidden" name="access_key" value="16b92ae9-a1d8-45f2-ad6f-7d698e8fee6f" />
 
-          <p className='text-white text-2xl font-bold py-4'>
-            Contact me
-          </p>
-          <p className='font-semibold text-neutral-500 pb-6'>
-            Cultivating Connections: Reach Out and Contact with Me
-          </p>
+          <label htmlFor="contact-name" className="sr-only">Name</label>
+          <input id="contact-name" type="text" name="name" autoComplete="name" required placeholder="Name" disabled={loading} className={fieldClass} />
 
-        </div>
+          <label htmlFor="contact-email" className="sr-only">Email</label>
+          <input id="contact-email" type="email" name="email" autoComplete="email" required placeholder="Email" disabled={loading} className={fieldClass} />
 
-        <div className="flex flex-col items-center justify-center  w-full md:w-1/2 py-5">
+          <label htmlFor="contact-message" className="sr-only">Your Message</label>
+          <textarea id="contact-message" name="message" required rows={5} placeholder="Your Message..." disabled={loading} className={fieldClass} />
 
-            <form onSubmit={onSubmit} className="w-full flex flex-col items-center justify-center gap-y-6 px-6 lg:px-0">
+          <Button type="submit" disabled={loading} classname="min-h-10 px-6 text-gray-400 disabled:pointer-events-none disabled:opacity-50">
+            Send
+          </Button>
+        </form>
+      </div>
 
-                <input type="text" name="name" required placeholder="Name" disabled={loading} className="py-3 px-4 w-full 
-                bg-white/5 focus:outline-blue-600 focus:bg-white/10 transition-all 
-                hover:bg-white/10
-                duration-300 text-white placeholder:text-neutral-600 rounded-md disabled:opacity-50"/>
-
-                <input type="email" name="email" required placeholder="Email"  disabled={loading}className="py-3 px-4 w-full 
-                bg-white/5 
-                hover:bg-white/10 focus:outline-blue-600 focus:bg-white/10 transition-all duration-300 text-white placeholder:text-neutral-600 rounded-md disabled:opacity-50"/>
-
-                <textarea name="message" required rows={5} placeholder="Your Message..." disabled={loading} className="py-3 px-4 w-full 
-                bg-white/5 focus:outline-blue-600 focus:bg-white/10 
-                hover:bg-white/10 transition-all duration-300 text-white placeholder:text-neutral-600 rounded-md disabled:opacity-50"/>
-
-                <Button type="submit" disabled={loading} classname="px-6 py-1 rounded-md disabled:pointer-events-none disabled:opacity-50">
-                  Send
-                </Button>
-              
-            </form>
-
-
-        </div>
-
-    </Element>
-  )
+      <Toaster position="top-center" toastOptions={{ style: { backgroundColor: "rgb(23 23 23 / 0.95)", color: "white" } }} />
+    </section>
+  );
 }
-
-export default Contact
